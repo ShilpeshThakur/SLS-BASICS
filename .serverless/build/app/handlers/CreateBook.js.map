@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../app/handlers/CreateBook.ts"],
+  "sourcesContent": ["export async function handler(event: any){\n    console.log('Event',event);\n\n    return {\n        statusCode: 200,\n        body: JSON.stringify({method:\"Create book\"})\n    }\n}"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,eAAsB,QAAQ,OAAW;AACrC,UAAQ,IAAI,SAAQ,KAAK;AAEzB,SAAO;AAAA,IACH,YAAY;AAAA,IACZ,MAAM,KAAK,UAAU,EAAC,QAAO,cAAa,CAAC;AAAA,EAC/C;AACJ;",
+  "names": []
+}

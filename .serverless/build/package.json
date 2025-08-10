@@ -1,0 +1,21 @@
+{
+  "name": "sls-basics",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShilpeshThakur/SLS-BASICS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ShilpeshThakur/SLS-BASICS/issues"
+  },
+  "homepage": "https://github.com/ShilpeshThakur/SLS-BASICS#readme",
+  "description": "",
+  "dependencies": {}
+}

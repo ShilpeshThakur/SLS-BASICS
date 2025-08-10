@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../app/handlers/GetBooks.ts"],
+  "sourcesContent": ["export async function handler(event: any){\n    console.log('Event',event);\n\n    return {\n        statusCode: 200,\n        body: JSON.stringify({foo:\"bar\"})\n    }\n}"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,eAAsB,QAAQ,OAAW;AACrC,UAAQ,IAAI,SAAQ,KAAK;AAEzB,SAAO;AAAA,IACH,YAAY;AAAA,IACZ,MAAM,KAAK,UAAU,EAAC,KAAI,MAAK,CAAC;AAAA,EACpC;AACJ;",
+  "names": []
+}
