@@ -17,12 +17,12 @@ functions:
             path: /books
             method: get
 
-  createBookById:
+  createBook:
     handler: app/handlers/CreateBook.handler
     description: Create new book in db
     events:
       - http:
-            path: /books
+            path: /book
             method: post
 
   getBookById:

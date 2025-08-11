@@ -10,6 +10,22 @@ export class BookModel{
         // other mapping or structural logic
         return this.bookRepositoryInstance.createBook(bookData)
     }
+
+    async getBookById(bookId: string): Promise<Book | undefined>{
+        return this.bookRepositoryInstance.getBookById(bookId);
+    }
+
+    async getBooks(): Promise<Book[]>{
+        return this.bookRepositoryInstance.getBooks();
+    }
+
+    async deleteBookById(bookId: string): Promise<void>{
+        return this.bookRepositoryInstance.deleteBookById(bookId);
+    }
+
+    async updateBookById(bookId: string, bookData: BookBody): Promise<Book | undefined>{
+        return this.bookRepositoryInstance.updateBookById(bookId,bookData);
+    }
 }
 
 export function createBookModel(){

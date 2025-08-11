@@ -28,18 +28,18 @@
           ],
           "name": "book-api-dev-getBooks"
         },
-        "createBookById": {
+        "createBook": {
           "handler": "app/handlers/CreateBook.handler",
           "description": "Create new book in db",
           "events": [
             {
               "http": {
-                "path": "/books",
+                "path": "/book",
                 "method": "post"
               }
             }
           ],
-          "name": "book-api-dev-createBookById"
+          "name": "book-api-dev-createBook"
         },
         "getBookById": {
           "handler": "app/handlers/getBookById.handler",
@@ -100,7 +100,7 @@
       "serviceProvider": null,
       "instanceParameters": null
     },
-    "serviceRawFile": "service: book-api\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  stage: 'dev'\n  region: 'ap-south-1'\n  memorySize: 128\n  timeout: 3\n\nfunctions:\n  getBooks:\n    handler: app/handlers/GetBooks.handler\n    description: Get all books from db\n    events:\n      - http:\n            path: /books\n            method: get\n\n  createBookById:\n    handler: app/handlers/CreateBook.handler\n    description: Create new book in db\n    events:\n      - http:\n            path: /books\n            method: post\n\n  getBookById:\n    handler: app/handlers/getBookById.handler\n    description: Get book in db by id\n    events:\n      - http:\n            path: /books/{bookId}\n            method: get\n\n  updateBookById:\n    handler: app/handlers/updateBookById.handler\n    description: Update book in db by id\n    events:\n      - http:\n            path: /books/{bookId}\n            method: put\n  \n  deleteBookById:\n    handler: app/handlers/deleteBookById.handler\n    description: Delete book in db by id\n    events:\n      - http:\n            path: /books/{bookId}\n            method: delete\n",
+    "serviceRawFile": "service: book-api\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  stage: 'dev'\n  region: 'ap-south-1'\n  memorySize: 128\n  timeout: 3\n\nfunctions:\n  getBooks:\n    handler: app/handlers/GetBooks.handler\n    description: Get all books from db\n    events:\n      - http:\n            path: /books\n            method: get\n\n  createBook:\n    handler: app/handlers/CreateBook.handler\n    description: Create new book in db\n    events:\n      - http:\n            path: /book\n            method: post\n\n  getBookById:\n    handler: app/handlers/getBookById.handler\n    description: Get book in db by id\n    events:\n      - http:\n            path: /books/{bookId}\n            method: get\n\n  updateBookById:\n    handler: app/handlers/updateBookById.handler\n    description: Update book in db by id\n    events:\n      - http:\n            path: /books/{bookId}\n            method: put\n  \n  deleteBookById:\n    handler: app/handlers/deleteBookById.handler\n    description: Delete book in db by id\n    events:\n      - http:\n            path: /books/{bookId}\n            method: delete\n",
     "command": [
       "remove"
     ],
@@ -111,44 +111,44 @@
     "userName": "shilpesh007",
     "serviceProviderAwsAccountId": "974703727121",
     "serviceProviderAwsCfStackName": "book-api-dev",
-    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:ap-south-1:974703727121:stack/book-api-dev/e2277ee0-75f2-11f0-8d1a-06fd8ded56ab",
-    "serviceProviderAwsCfStackCreated": "2025-08-10T14:04:08.612Z",
-    "serviceProviderAwsCfStackUpdated": null,
-    "serviceProviderAwsCfStackStatus": "CREATE_COMPLETE",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:ap-south-1:974703727121:stack/book-api-dev/1da608b0-767f-11f0-a407-0654007548d9",
+    "serviceProviderAwsCfStackCreated": "2025-08-11T06:47:58.001Z",
+    "serviceProviderAwsCfStackUpdated": "2025-08-11T08:06:36.698Z",
+    "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
     "serviceProviderAwsCfStackOutputs": [
       {
         "OutputKey": "DeleteBookByIdLambdaFunctionQualifiedArn",
-        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-deleteBookById:4",
+        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-deleteBookById:7",
         "Description": "Current Lambda function version",
         "ExportName": "sls-book-api-dev-DeleteBookByIdLambdaFunctionQualifiedArn"
       },
       {
-        "OutputKey": "CreateBookByIdLambdaFunctionQualifiedArn",
-        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-createBookById:3",
+        "OutputKey": "CreateBookLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-createBook:2",
         "Description": "Current Lambda function version",
-        "ExportName": "sls-book-api-dev-CreateBookByIdLambdaFunctionQualifiedArn"
+        "ExportName": "sls-book-api-dev-CreateBookLambdaFunctionQualifiedArn"
       },
       {
         "OutputKey": "GetBooksLambdaFunctionQualifiedArn",
-        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-getBooks:6",
+        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-getBooks:9",
         "Description": "Current Lambda function version",
         "ExportName": "sls-book-api-dev-GetBooksLambdaFunctionQualifiedArn"
       },
       {
         "OutputKey": "GetBookByIdLambdaFunctionQualifiedArn",
-        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-getBookById:4",
+        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-getBookById:7",
         "Description": "Current Lambda function version",
         "ExportName": "sls-book-api-dev-GetBookByIdLambdaFunctionQualifiedArn"
       },
       {
         "OutputKey": "UpdateBookByIdLambdaFunctionQualifiedArn",
-        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-updateBookById:4",
+        "OutputValue": "arn:aws:lambda:ap-south-1:974703727121:function:book-api-dev-updateBookById:7",
         "Description": "Current Lambda function version",
         "ExportName": "sls-book-api-dev-UpdateBookByIdLambdaFunctionQualifiedArn"
       },
       {
         "OutputKey": "ServiceEndpoint",
-        "OutputValue": "https://xiixp5ad6b.execute-api.ap-south-1.amazonaws.com/dev",
+        "OutputValue": "https://xrnad4oyc4.execute-api.ap-south-1.amazonaws.com/dev",
         "Description": "URL of the service endpoint",
         "ExportName": "sls-book-api-dev-ServiceEndpoint"
       },

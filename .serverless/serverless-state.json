@@ -22,10 +22,10 @@
               "LogGroupName": "/aws/lambda/book-api-dev-getBooks"
             }
           },
-          "CreateBookByIdLogGroup": {
+          "CreateBookLogGroup": {
             "Type": "AWS::Logs::LogGroup",
             "Properties": {
-              "LogGroupName": "/aws/lambda/book-api-dev-createBookById"
+              "LogGroupName": "/aws/lambda/book-api-dev-createBook"
             }
           },
           "GetBookByIdLogGroup": {
@@ -129,7 +129,7 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-ap-south-1-c6a56f97-1cf6",
-                "S3Key": "serverless/book-api/dev/1754834646984-2025-08-10T14:04:06.984Z/book-api.zip"
+                "S3Key": "serverless/book-api/dev/1754899594813-2025-08-11T08:06:34.813Z/book-api.zip"
               },
               "Handler": "app/handlers/GetBooks.handler",
               "Runtime": "nodejs20.x",
@@ -153,16 +153,16 @@
               "GetBooksLogGroup"
             ]
           },
-          "CreateBookByIdLambdaFunction": {
+          "CreateBookLambdaFunction": {
             "Type": "AWS::Lambda::Function",
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-ap-south-1-c6a56f97-1cf6",
-                "S3Key": "serverless/book-api/dev/1754834646984-2025-08-10T14:04:06.984Z/book-api.zip"
+                "S3Key": "serverless/book-api/dev/1754899594813-2025-08-11T08:06:34.813Z/book-api.zip"
               },
               "Handler": "app/handlers/CreateBook.handler",
               "Runtime": "nodejs20.x",
-              "FunctionName": "book-api-dev-createBookById",
+              "FunctionName": "book-api-dev-createBook",
               "MemorySize": 128,
               "Timeout": 3,
               "Description": "Create new book in db",
@@ -179,7 +179,7 @@
               }
             },
             "DependsOn": [
-              "CreateBookByIdLogGroup"
+              "CreateBookLogGroup"
             ]
           },
           "GetBookByIdLambdaFunction": {
@@ -187,7 +187,7 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-ap-south-1-c6a56f97-1cf6",
-                "S3Key": "serverless/book-api/dev/1754834646984-2025-08-10T14:04:06.984Z/book-api.zip"
+                "S3Key": "serverless/book-api/dev/1754899594813-2025-08-11T08:06:34.813Z/book-api.zip"
               },
               "Handler": "app/handlers/getBookById.handler",
               "Runtime": "nodejs20.x",
@@ -216,7 +216,7 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-ap-south-1-c6a56f97-1cf6",
-                "S3Key": "serverless/book-api/dev/1754834646984-2025-08-10T14:04:06.984Z/book-api.zip"
+                "S3Key": "serverless/book-api/dev/1754899594813-2025-08-11T08:06:34.813Z/book-api.zip"
               },
               "Handler": "app/handlers/updateBookById.handler",
               "Runtime": "nodejs20.x",
@@ -245,7 +245,7 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-ap-south-1-c6a56f97-1cf6",
-                "S3Key": "serverless/book-api/dev/1754834646984-2025-08-10T14:04:06.984Z/book-api.zip"
+                "S3Key": "serverless/book-api/dev/1754899594813-2025-08-11T08:06:34.813Z/book-api.zip"
               },
               "Handler": "app/handlers/deleteBookById.handler",
               "Runtime": "nodejs20.x",
@@ -269,58 +269,58 @@
               "DeleteBookByIdLogGroup"
             ]
           },
-          "GetBooksLambdaVersionAXxHmHFhn0mtUt4NeBc9x9WCm5nYSf0WlGD469g": {
+          "GetBooksLambdaVersionCQGOcESlaDsnRK74RwoFmZiPXGVSas0WSvuep3IbMw": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "GetBooksLambdaFunction"
               },
-              "CodeSha256": "+R6BeQZ1wGM8fjzCmyUIxdbJaSi7cjoEjIFcUObfsyU=",
+              "CodeSha256": "+ZdVfDgWTj3KQKleyKSheGE3EVEzWfg+6/d+bvov2fk=",
               "Description": "Get all books from db"
             }
           },
-          "CreateBookByIdLambdaVersionIQWSfHpS8wniEF9gM6Jzhmgb2so5lDYNuj1HaOwPN8k": {
+          "CreateBookLambdaVersiongb7d2MKaxJLi4QYt3v4BLleuOTMb2V94b5rOGcsAjY": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
-                "Ref": "CreateBookByIdLambdaFunction"
+                "Ref": "CreateBookLambdaFunction"
               },
-              "CodeSha256": "+R6BeQZ1wGM8fjzCmyUIxdbJaSi7cjoEjIFcUObfsyU=",
+              "CodeSha256": "+ZdVfDgWTj3KQKleyKSheGE3EVEzWfg+6/d+bvov2fk=",
               "Description": "Create new book in db"
             }
           },
-          "GetBookByIdLambdaVersioncIKWhIEL0OXRN9Lhlu8VT7lFvG02VaeYf6TnW1kdxE": {
+          "GetBookByIdLambdaVersion3WF2vbNPbq3XGDYW1cMu1opfqPXdazwi83Xzdez0w": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "GetBookByIdLambdaFunction"
               },
-              "CodeSha256": "+R6BeQZ1wGM8fjzCmyUIxdbJaSi7cjoEjIFcUObfsyU=",
+              "CodeSha256": "+ZdVfDgWTj3KQKleyKSheGE3EVEzWfg+6/d+bvov2fk=",
               "Description": "Get book in db by id"
             }
           },
-          "UpdateBookByIdLambdaVersionupApscUTokiiwaMjbIsXU3KB7hLDIP4Seb1PwzOM3dU": {
+          "UpdateBookByIdLambdaVersionWXhjjs1kEXteKuyV4nzVhptWdqpJMFMH8LVjNzUBGs": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "UpdateBookByIdLambdaFunction"
               },
-              "CodeSha256": "+R6BeQZ1wGM8fjzCmyUIxdbJaSi7cjoEjIFcUObfsyU=",
+              "CodeSha256": "+ZdVfDgWTj3KQKleyKSheGE3EVEzWfg+6/d+bvov2fk=",
               "Description": "Update book in db by id"
             }
           },
-          "DeleteBookByIdLambdaVersionlteO5gM99dd1BK5I3gSgiEEY51WqioZOd1cz6Xnpk": {
+          "DeleteBookByIdLambdaVersionKbNcEqvnG4SQdNDs3sLew5j1RUxbTzesh8c0EuoCZI": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "DeleteBookByIdLambdaFunction"
               },
-              "CodeSha256": "+R6BeQZ1wGM8fjzCmyUIxdbJaSi7cjoEjIFcUObfsyU=",
+              "CodeSha256": "+ZdVfDgWTj3KQKleyKSheGE3EVEzWfg+6/d+bvov2fk=",
               "Description": "Delete book in db by id"
             }
           },
@@ -358,6 +358,21 @@
                 "Ref": "ApiGatewayResourceBooks"
               },
               "PathPart": "{bookId}",
+              "RestApiId": {
+                "Ref": "ApiGatewayRestApi"
+              }
+            }
+          },
+          "ApiGatewayResourceBook": {
+            "Type": "AWS::ApiGateway::Resource",
+            "Properties": {
+              "ParentId": {
+                "Fn::GetAtt": [
+                  "ApiGatewayRestApi",
+                  "RootResourceId"
+                ]
+              },
+              "PathPart": "book",
               "RestApiId": {
                 "Ref": "ApiGatewayRestApi"
               }
@@ -409,13 +424,13 @@
               "GetBooksLambdaPermissionApiGateway"
             ]
           },
-          "ApiGatewayMethodBooksPost": {
+          "ApiGatewayMethodBookPost": {
             "Type": "AWS::ApiGateway::Method",
             "Properties": {
               "HttpMethod": "POST",
               "RequestParameters": {},
               "ResourceId": {
-                "Ref": "ApiGatewayResourceBooks"
+                "Ref": "ApiGatewayResourceBook"
               },
               "RestApiId": {
                 "Ref": "ApiGatewayRestApi"
@@ -440,7 +455,7 @@
                       ":lambda:path/2015-03-31/functions/",
                       {
                         "Fn::GetAtt": [
-                          "CreateBookByIdLambdaFunction",
+                          "CreateBookLambdaFunction",
                           "Arn"
                         ]
                       },
@@ -452,7 +467,7 @@
               "MethodResponses": []
             },
             "DependsOn": [
-              "CreateBookByIdLambdaPermissionApiGateway"
+              "CreateBookLambdaPermissionApiGateway"
             ]
           },
           "ApiGatewayMethodBooksBookidVarGet": {
@@ -593,7 +608,7 @@
               "DeleteBookByIdLambdaPermissionApiGateway"
             ]
           },
-          "ApiGatewayDeployment1754834642939": {
+          "ApiGatewayDeployment1754899591178": {
             "Type": "AWS::ApiGateway::Deployment",
             "Properties": {
               "RestApiId": {
@@ -603,7 +618,7 @@
             },
             "DependsOn": [
               "ApiGatewayMethodBooksGet",
-              "ApiGatewayMethodBooksPost",
+              "ApiGatewayMethodBookPost",
               "ApiGatewayMethodBooksBookidVarGet",
               "ApiGatewayMethodBooksBookidVarPut",
               "ApiGatewayMethodBooksBookidVarDelete"
@@ -646,12 +661,12 @@
               }
             }
           },
-          "CreateBookByIdLambdaPermissionApiGateway": {
+          "CreateBookLambdaPermissionApiGateway": {
             "Type": "AWS::Lambda::Permission",
             "Properties": {
               "FunctionName": {
                 "Fn::GetAtt": [
-                  "CreateBookByIdLambdaFunction",
+                  "CreateBookLambdaFunction",
                   "Arn"
                 ]
               },
@@ -805,25 +820,25 @@
           "GetBooksLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "GetBooksLambdaVersionAXxHmHFhn0mtUt4NeBc9x9WCm5nYSf0WlGD469g"
+              "Ref": "GetBooksLambdaVersionCQGOcESlaDsnRK74RwoFmZiPXGVSas0WSvuep3IbMw"
             },
             "Export": {
               "Name": "sls-book-api-dev-GetBooksLambdaFunctionQualifiedArn"
             }
           },
-          "CreateBookByIdLambdaFunctionQualifiedArn": {
+          "CreateBookLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "CreateBookByIdLambdaVersionIQWSfHpS8wniEF9gM6Jzhmgb2so5lDYNuj1HaOwPN8k"
+              "Ref": "CreateBookLambdaVersiongb7d2MKaxJLi4QYt3v4BLleuOTMb2V94b5rOGcsAjY"
             },
             "Export": {
-              "Name": "sls-book-api-dev-CreateBookByIdLambdaFunctionQualifiedArn"
+              "Name": "sls-book-api-dev-CreateBookLambdaFunctionQualifiedArn"
             }
           },
           "GetBookByIdLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "GetBookByIdLambdaVersioncIKWhIEL0OXRN9Lhlu8VT7lFvG02VaeYf6TnW1kdxE"
+              "Ref": "GetBookByIdLambdaVersion3WF2vbNPbq3XGDYW1cMu1opfqPXdazwi83Xzdez0w"
             },
             "Export": {
               "Name": "sls-book-api-dev-GetBookByIdLambdaFunctionQualifiedArn"
@@ -832,7 +847,7 @@
           "UpdateBookByIdLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "UpdateBookByIdLambdaVersionupApscUTokiiwaMjbIsXU3KB7hLDIP4Seb1PwzOM3dU"
+              "Ref": "UpdateBookByIdLambdaVersionWXhjjs1kEXteKuyV4nzVhptWdqpJMFMH8LVjNzUBGs"
             },
             "Export": {
               "Name": "sls-book-api-dev-UpdateBookByIdLambdaFunctionQualifiedArn"
@@ -841,7 +856,7 @@
           "DeleteBookByIdLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "DeleteBookByIdLambdaVersionlteO5gM99dd1BK5I3gSgiEEY51WqioZOd1cz6Xnpk"
+              "Ref": "DeleteBookByIdLambdaVersionKbNcEqvnG4SQdNDs3sLew5j1RUxbTzesh8c0EuoCZI"
             },
             "Export": {
               "Name": "sls-book-api-dev-DeleteBookByIdLambdaFunctionQualifiedArn"
@@ -900,21 +915,21 @@
         "timeout": 3,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "GetBooksLambdaVersionAXxHmHFhn0mtUt4NeBc9x9WCm5nYSf0WlGD469g"
+        "versionLogicalId": "GetBooksLambdaVersionCQGOcESlaDsnRK74RwoFmZiPXGVSas0WSvuep3IbMw"
       },
-      "createBookById": {
+      "createBook": {
         "handler": "app/handlers/CreateBook.handler",
         "description": "Create new book in db",
         "events": [
           {
             "http": {
-              "path": "books",
+              "path": "book",
               "method": "post",
               "integration": "AWS_PROXY"
             }
           }
         ],
-        "name": "book-api-dev-createBookById",
+        "name": "book-api-dev-createBook",
         "environment": {
           "NODE_OPTIONS": "--enable-source-maps"
         },
@@ -923,7 +938,7 @@
         "timeout": 3,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "CreateBookByIdLambdaVersionIQWSfHpS8wniEF9gM6Jzhmgb2so5lDYNuj1HaOwPN8k"
+        "versionLogicalId": "CreateBookLambdaVersiongb7d2MKaxJLi4QYt3v4BLleuOTMb2V94b5rOGcsAjY"
       },
       "getBookById": {
         "handler": "app/handlers/getBookById.handler",
@@ -946,7 +961,7 @@
         "timeout": 3,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "GetBookByIdLambdaVersioncIKWhIEL0OXRN9Lhlu8VT7lFvG02VaeYf6TnW1kdxE"
+        "versionLogicalId": "GetBookByIdLambdaVersion3WF2vbNPbq3XGDYW1cMu1opfqPXdazwi83Xzdez0w"
       },
       "updateBookById": {
         "handler": "app/handlers/updateBookById.handler",
@@ -969,7 +984,7 @@
         "timeout": 3,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "UpdateBookByIdLambdaVersionupApscUTokiiwaMjbIsXU3KB7hLDIP4Seb1PwzOM3dU"
+        "versionLogicalId": "UpdateBookByIdLambdaVersionWXhjjs1kEXteKuyV4nzVhptWdqpJMFMH8LVjNzUBGs"
       },
       "deleteBookById": {
         "handler": "app/handlers/deleteBookById.handler",
@@ -992,7 +1007,7 @@
         "timeout": 3,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "DeleteBookByIdLambdaVersionlteO5gM99dd1BK5I3gSgiEEY51WqioZOd1cz6Xnpk"
+        "versionLogicalId": "DeleteBookByIdLambdaVersionKbNcEqvnG4SQdNDs3sLew5j1RUxbTzesh8c0EuoCZI"
       }
     },
     "configValidationMode": "warn",
@@ -1011,7 +1026,7 @@
     "layers": {}
   },
   "package": {
-    "artifactDirectoryName": "serverless/book-api/dev/1754834646984-2025-08-10T14:04:06.984Z",
+    "artifactDirectoryName": "serverless/book-api/dev/1754899594813-2025-08-11T08:06:34.813Z",
     "artifact": "book-api.zip"
   }
 }

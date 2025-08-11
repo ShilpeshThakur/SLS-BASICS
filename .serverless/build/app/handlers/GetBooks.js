@@ -23,12 +23,97 @@ __export(GetBooks_exports, {
   handler: () => handler
 });
 module.exports = __toCommonJS(GetBooks_exports);
+
+// app/repositories/BookRepository.ts
+var BookRepository = class {
+  constructor() {
+  }
+  async createBook(bookData) {
+    return {
+      id: "some-id",
+      title: bookData.title
+    };
+  }
+  async getBookById(bookId) {
+    return {
+      id: bookId,
+      title: "Book title"
+    };
+  }
+  async getBooks() {
+    return [
+      { id: "some-id-1", title: "Book one" },
+      { id: "some-id-2", title: "Book two" },
+      { id: "some-id-3", title: "Book three" }
+    ];
+  }
+  async deleteBookById(bookId) {
+  }
+  async updateBookById(bookId, bookData) {
+    return {
+      id: bookId,
+      title: bookData.title
+    };
+  }
+};
+function createBookRepository() {
+  return new BookRepository();
+}
+
+// app/models/BookModel.ts
+var BookModel = class {
+  constructor(bookRepositoryInstance) {
+    this.bookRepositoryInstance = bookRepositoryInstance;
+  }
+  async createBook(bookData) {
+    return this.bookRepositoryInstance.createBook(bookData);
+  }
+  async getBookById(bookId) {
+    return this.bookRepositoryInstance.getBookById(bookId);
+  }
+  async getBooks() {
+    return this.bookRepositoryInstance.getBooks();
+  }
+  async deleteBookById(bookId) {
+    return this.bookRepositoryInstance.deleteBookById(bookId);
+  }
+  async updateBookById(bookId, bookData) {
+    return this.bookRepositoryInstance.updateBookById(bookId, bookData);
+  }
+};
+function createBookModel() {
+  const bookRepositoryInstatnce = createBookRepository();
+  return new BookModel(bookRepositoryInstatnce);
+}
+
+// app/handlers/GetBooks.ts
+var GetBooksHandler = class {
+  constructor(bookModelInstance) {
+    this.bookModelInstance = bookModelInstance;
+  }
+  async processEvent(event) {
+    console.log("Event", event);
+    const books = await this.bookModelInstance.getBooks();
+    return {
+      statusCode: 200,
+      body: JSON.stringify({ data: books })
+    };
+  }
+};
 async function handler(event) {
-  console.log("Event", event);
-  return {
-    statusCode: 200,
-    body: JSON.stringify({ foo: "bar" })
-  };
+  try {
+    const bookModelInstance = createBookModel();
+    const instance = new GetBooksHandler(bookModelInstance);
+    return instance.processEvent(event);
+  } catch (error) {
+    console.error("Get All Books error ", error);
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        error: "Something went Wrong please check logs"
+      })
+    };
+  }
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {

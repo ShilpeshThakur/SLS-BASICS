@@ -1,7 +1,7 @@
 import z from 'zod';
 import { BookModel, createBookModel } from '../models/BookModel';
 
-const bookSchema = z.object({
+export const bookSchema = z.object({
     title: z.string(),
 });
 
